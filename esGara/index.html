@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>GARA SALTO IN LUNGO</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="dist/esGara.js" defer></script>
+</head>
+<body>
+
+    <div class="contenitore">
+        <h1>GARA SALTO IN LUNGO</h1>
+
+        <div id="sezione-impostazione">
+            <label for="numAtleti">Quanti atleti partecipano? (3-15):</label>
+            <input type="number" id="numAtleti">
+            <button type="button" onclick="impostaGara()">Imposta Gara</button>
+        </div>
+
+        <div id="sezione-inserimento" style="display: none;">
+            <h2 id="contatore">Inserisci atleta 1 di 4</h2>
+            <label for="nomeAtleta">Nome:</label>
+            <input type="text" id="nomeAtleta">
+            
+            <label for="saltoAtleta">Misura salto (metri):</label>
+            <input type="number" step="0.01" id="saltoAtleta">
+            
+            <button type="button" onclick="aggiungiAtleta()">Aggiungi Atleta</button>
+        </div>
+
+        <div id="sezione-risultati" style="display: none;">
+            <div id="risultati-gara"></div>
+            
+            <div id="sezione-ricerca">
+                <hr>
+                <h3>Cerca un atleta</h3>
+                <label for="nomeCerca">Nome atleta:</label>
+                <input type="text" id="nomeCerca">
+                <button type="button" onclick="cercaAtleta()">Cerca</button>
+                <p id="esitoRicerca"></p>
+            </div>
+        </div>
+
+        <p id="messaggio"></p>
+    </div>
+
+</body>
+</html>
