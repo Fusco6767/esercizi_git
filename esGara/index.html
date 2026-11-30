@@ -2,14 +2,14 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <title>GARA SALTO IN LUNGO</title>
+    <title>Gara di Salto in Lungo</title>
     <link rel="stylesheet" href="style.css">
     <script src="dist/esGara.js" defer></script>
 </head>
 <body>
 
     <div class="contenitore">
-        <h1>GARA SALTO IN LUNGO</h1>
+        <h1>Gara di Salto in Lungo</h1>
 
         <div id="sezione-impostazione">
             <label for="numAtleti">Quanti atleti partecipano? (3-15):</label>
@@ -18,7 +18,7 @@
         </div>
 
         <div id="sezione-inserimento" style="display: none;">
-            <h2 id="contatore">Inserisci atleta 1 di 4</h2>
+            <h2 id="contatore">Inserisci atleta 1</h2>
             <label for="nomeAtleta">Nome:</label>
             <input type="text" id="nomeAtleta">
             
@@ -29,16 +29,23 @@
         </div>
 
         <div id="sezione-risultati" style="display: none;">
-            <div id="risultati-gara"></div>
             
-            <div id="sezione-ricerca">
-                <hr>
-                <h3>Cerca un atleta</h3>
-                <label for="nomeCerca">Nome atleta:</label>
-                <input type="text" id="nomeCerca">
-                <button type="button" onclick="cercaAtleta()">Cerca</button>
-                <p id="esitoRicerca"></p>
-            </div>
+            <p>Media della gara: <strong id="testo-media"></strong></p>
+            
+            <h3>Atleti sopra la media:</h3>
+            <ul id="lista-sopra-media"></ul>
+            
+            <p><strong id="testo-vincitore"></strong></p>
+            
+            <h3>Classifica finale:</h3>
+            <ol id="lista-classifica"></ol>
+            
+            <hr>
+            <h3>Cerca un atleta</h3>
+            <label for="nomeCerca">Nome atleta:</label>
+            <input type="text" id="nomeCerca">
+            <button type="button" onclick="cercaAtleta()">Cerca</button>
+            <p id="esitoRicerca"></p>
         </div>
 
         <p id="messaggio"></p>

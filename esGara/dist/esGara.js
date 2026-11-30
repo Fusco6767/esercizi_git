@@ -48,32 +48,44 @@ function aggiungiAtleta() {
     }
 }
 function calcolaGara() {
-    let risultatoDiv = document.getElementById("risultati-gara");
     let somma = 0;
     for (let i = 0; i < saltiAtleti.length; i++) {
-        somma = somma + saltiAtleti[i];
-    }
-    let media = somma / saltiAtleti.length;
-    let html = "<h2>Risultati della gara</h2>";
-    html = html + "<p><strong>Media:</strong> " + media.toFixed(2) + " m</p>";
-    html = html + "<h3>Sopra la media:</h3><ul>";
-    for (let i = 0; i < saltiAtleti.length; i++) {
-        if (saltiAtleti[i] > media) {
-            html = html + "<li>" + nomiAtleti[i] + " (" + saltiAtleti[i].toFixed(2) + ")</li>";
+        let saltoCorrente = saltiAtleti[i];
+        if (saltoCorrente !== undefined) {
+            somma = somma + saltoCorrente;
         }
     }
-    html = html + "</ul>";
+    let media = somma / saltiAtleti.length;
+    let testoMedia = document.getElementById("testo-media");
+    testoMedia.textContent = media.toFixed(2) + " m";
+    let listaSopraMedia = document.getElementById("lista-sopra-media");
+    listaSopraMedia.innerHTML = "";
+    for (let i = 0; i < saltiAtleti.length; i++) {
+        let saltoCorrente = saltiAtleti[i];
+        if (saltoCorrente !== undefined) {
+            if (saltoCorrente > media) {
+                let nuovaRiga = document.createElement("li");
+                nuovaRiga.textContent = nomiAtleti[i] + " (" + saltoCorrente.toFixed(2) + ")";
+                listaSopraMedia.appendChild(nuovaRiga);
+            }
+        }
+    }
     for (let i = 0; i < saltiAtleti.length - 1; i++) {
         for (let j = 0; j < saltiAtleti.length - 1 - i; j++) {
             let salto1 = saltiAtleti[j];
             let salto2 = saltiAtleti[j + 1];
-            if (salto1 < salto2) {
-                let tempSalto = saltiAtleti[j];
-                saltiAtleti[j] = saltiAtleti[j + 1];
-                saltiAtleti[j + 1] = tempSalto;
-                let tempNome = nomiAtleti[j];
-                nomiAtleti[j] = nomiAtleti[j + 1];
-                nomiAtleti[j + 1] = tempNome;
+            if (salto1 !== undefined && salto2 !== undefined) {
+                if (salto1 < salto2) {
+                    let tempSalto = salto1;
+                    saltiAtleti[j] = salto2;
+                    saltiAtleti[j + 1] = tempSalto;
+                    let tempNome = nomiAtleti[j];
+                    let nomeSuccessivo = nomiAtleti[j + 1];
+                    if (tempNome !== undefined && nomeSuccessivo !== undefined) {
+                        nomiAtleti[j] = nomeSuccessivo;
+                        nomiAtleti[j + 1] = tempNome;
+                    }
+                }
             }
         }
     }
@@ -81,14 +93,21 @@ function calcolaGara() {
     let saltoVincitore = saltiAtleti[0];
     let secondoNome = nomiAtleti[1];
     let saltoSecondo = saltiAtleti[1];
-    let distaccoCm = (saltoVincitore - saltoSecondo) * 100;
-    html = html + "<p><strong>Vincitore:</strong> " + vincitore + ", con " + distaccoCm.toFixed(0) + " cm di distacco su " + secondoNome + "</p>";
-    html = html + "<h3>Classifica finale:</h3><ol>";
-    for (let i = 0; i < nomiAtleti.length; i++) {
-        html = html + "<li>" + nomiAtleti[i] + " " + saltiAtleti[i].toFixed(2) + " m</li>";
+    let testoVincitore = document.getElementById("testo-vincitore");
+    if (saltoVincitore !== undefined && saltoSecondo !== undefined) {
+        let distaccoCm = (saltoVincitore - saltoSecondo) * 100;
+        testoVincitore.textContent = "Vincitore: " + vincitore + ", con " + distaccoCm.toFixed(0) + " cm di distacco su " + secondoNome;
     }
-    html = html + "</ol>";
-    risultatoDiv.innerHTML = html;
+    let listaClassifica = document.getElementById("lista-classifica");
+    listaClassifica.innerHTML = "";
+    for (let i = 0; i < nomiAtleti.length; i++) {
+        let saltoCorrente = saltiAtleti[i];
+        if (saltoCorrente !== undefined) {
+            let riga = document.createElement("li");
+            riga.textContent = nomiAtleti[i] + " " + saltoCorrente.toFixed(2) + " m";
+            listaClassifica.appendChild(riga);
+        }
+    }
 }
 function cercaAtleta() {
     let esito = document.getElementById("esitoRicerca");
@@ -98,9 +117,11 @@ function cercaAtleta() {
         let nomeCorrente = nomiAtleti[i];
         if (nomeCorrente !== undefined) {
             if (nomeCorrente.toLowerCase() === nomeCercato) {
-                esito.textContent = nomeCorrente + ": " + (i + 1) + "° posto, " + saltiAtleti[i].toFixed(2) + " m";
-                trovato = true;
-                break;
+                let saltoCorrente = saltiAtleti[i];
+                if (saltoCorrente !== undefined) {
+                    esito.textContent = nomeCorrente + ": " + (i + 1) + "° posto, " + saltoCorrente.toFixed(2) + " m";
+                    trovato = true;
+                }
             }
         }
     }
