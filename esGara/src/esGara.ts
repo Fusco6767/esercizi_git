@@ -70,7 +70,6 @@ function calcolaGara(): void {
     }
 
     let media = somma / saltiAtleti.length;
-    
     let testoMedia = document.getElementById("testo-media") as HTMLElement;
     testoMedia.textContent = media.toFixed(2) + " m";
 
@@ -79,31 +78,32 @@ function calcolaGara(): void {
 
     for (let i = 0; i < saltiAtleti.length; i++) {
         let saltoCorrente = saltiAtleti[i];
-        if (saltoCorrente !== undefined) {
+        let nomeCorrente = nomiAtleti[i];
+        if (saltoCorrente !== undefined && nomeCorrente !== undefined) {
             if (saltoCorrente > media) {
                 let nuovaRiga = document.createElement("li");
-                nuovaRiga.textContent = nomiAtleti[i] + " (" + saltoCorrente.toFixed(2) + ")";
+                nuovaRiga.textContent = nomeCorrente + " (" + saltoCorrente.toFixed(2) + ")";
                 listaSopraMedia.appendChild(nuovaRiga);
             }
         }
     }
 
     for (let i = 0; i < saltiAtleti.length - 1; i++) {
-        for (let j = 0; j < saltiAtleti.length - 1 - i; j++) {
-            let salto1 = saltiAtleti[j];
-            let salto2 = saltiAtleti[j + 1];
+        for (let j = i + 1; j < saltiAtleti.length; j++) {
+            let saltoAttuale = saltiAtleti[i];
+            let saltoConfronto = saltiAtleti[j];
 
-            if (salto1 !== undefined && salto2 !== undefined) {
-                if (salto1 < salto2) {
-                    let tempSalto = salto1;
-                    saltiAtleti[j] = salto2;
-                    saltiAtleti[j + 1] = tempSalto;
+            if (saltoAttuale !== undefined && saltoConfronto !== undefined) {
+                if (saltoAttuale < saltoConfronto) {
+                    let tempSalto = saltoAttuale;
+                    saltiAtleti[i] = saltoConfronto;
+                    saltiAtleti[j] = tempSalto;
 
-                    let tempNome = nomiAtleti[j];
-                    let nomeSuccessivo = nomiAtleti[j + 1];
-                    if (tempNome !== undefined && nomeSuccessivo !== undefined) {
-                        nomiAtleti[j] = nomeSuccessivo;
-                        nomiAtleti[j + 1] = tempNome;
+                    let tempNome = nomiAtleti[i];
+                    let nomeConfronto = nomiAtleti[j];
+                    if (tempNome !== undefined && nomeConfronto !== undefined) {
+                        nomiAtleti[i] = nomeConfronto;
+                        nomiAtleti[j] = tempNome;
                     }
                 }
             }
@@ -116,7 +116,7 @@ function calcolaGara(): void {
     let saltoSecondo = saltiAtleti[1];
     let testoVincitore = document.getElementById("testo-vincitore") as HTMLElement;
 
-    if (saltoVincitore !== undefined && saltoSecondo !== undefined) {
+    if (vincitore !== undefined && saltoVincitore !== undefined && secondoNome !== undefined && saltoSecondo !== undefined) {
         let distaccoCm = (saltoVincitore - saltoSecondo) * 100;
         testoVincitore.textContent = "Vincitore: " + vincitore + ", con " + distaccoCm.toFixed(0) + " cm di distacco su " + secondoNome;
     }
@@ -126,9 +126,10 @@ function calcolaGara(): void {
 
     for (let i = 0; i < nomiAtleti.length; i++) {
         let saltoCorrente = saltiAtleti[i];
-        if (saltoCorrente !== undefined) {
+        let nomeCorrente = nomiAtleti[i];
+        if (saltoCorrente !== undefined && nomeCorrente !== undefined) {
             let riga = document.createElement("li");
-            riga.textContent = nomiAtleti[i] + " " + saltoCorrente.toFixed(2) + " m";
+            riga.textContent = nomeCorrente + " " + saltoCorrente.toFixed(2) + " m";
             listaClassifica.appendChild(riga);
         }
     }
