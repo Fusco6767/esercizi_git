@@ -1,0 +1,35 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f8ff;
+    text-align: center;
+    margin: 20px;
+}
+.contenitore {
+    background-color: white;
+    width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 2px solid #333;
+    text-align: left;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+th, td {
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #333;
+}
+th {
+    background-color: #333;
+    color: white;
+}
+#riepilogo {
+    margin-top: 20px;
+    font-weight: bold;
+    background-color: #e8f5e9;
+    padding: 10px;
+    border: 1px solid green;
+}
