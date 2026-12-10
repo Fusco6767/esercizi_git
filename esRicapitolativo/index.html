@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <script src="dist/esRicapitolativo.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <title>ESERCIZIO RICAPITOLATIVO</title>
+</head>
+<body>
+
+    <h1>ESERCIZIO RICAPITOLATIVO</h1>
+    <div class="contenitore-principale">
+
+        <div class="campo">
+            <label for="nome">INSERISCI IL NOME</label>
+            <input type="text" id="nome">
+        
+            <label for="punteggio">INSERISCI IL PUNTEGGIO</label>
+            <input type="number" id="punteggio">
+        </div>
+
+        <button onclick="Aggiungi()">AGGIUNGI</button>
+
+        <div class="tabella">
+            <table id="tabella" border="1">
+                <thead>
+                    <tr>
+                        <th>N.</th>
+                        <th>GIOCATORE</th>
+                        <th>PUNTEGGIO</th>
+                    </tr>
+                </thead>
+                <tbody id="tabella-body"></tbody>
+            </table>
+        </div>
+        
+        <p id="messaggio"></p>
+        <p id="risultati"></p>
+
+        <hr>
+        <div class="campo">
+            <label for="cerca">Cerca Giocatore:</label>
+            <input type="text" id="cerca">
+            <button onclick="cercaGiocatore()" id="btnCerca">CERCA</button>
+        </div>
+        <p id="esitoRicerca"></p>
+
+        <button onclick="applicaBonus()" id="bonus" style="background-color: green;">BONUS (+10% INDICI PARI)</button>
+
+    </div>
+</body>
+</html>
